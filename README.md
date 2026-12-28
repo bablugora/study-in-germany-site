@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Dream Guide Immigration
 
-## Getting Started
+An original Germany visa-guidance website for My Dream Guide Immigration,
+with route-specific information pages, a public consultation form and a
+protected admin inbox. It is not affiliated with a government agency,
+university, or law firm.
 
-First, run the development server:
+## Requirements
 
-```bash
+- Node.js 24 or later
+- npm
+
+## Run locally
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js (usually <http://localhost:3000>). The
+SQLite database is created automatically at `data/wegweiser.sqlite`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Enquiry inbox access
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Open `/account` and create an account.
+2. From another terminal in this project folder, grant it admin access:
 
-## Learn More
+   ```powershell
+   npm run make-admin -- "you@example.com"
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. Sign out and sign back in, then open `/admin`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Consultation enquiries are stored locally in SQLite. They include the name,
+email, phone number, requested service, message, contact consent, and
+follow-up status.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Important before public launch
 
-## Deploy on Vercel
+- Confirm business contact details and WhatsApp availability.
+- Confirm the actual service scope, consultancy pricing and any refund terms
+  before publishing specific commitments. Route pages currently direct
+  visitors to request a current quote.
+- The visa cost guide avoids fixed amounts; verify and add any prices only
+  when the route, application location and current official fee are confirmed.
+- The visa checklist builder is a preparation aid, not an official or
+  exhaustive checklist. Its route-specific progress is stored in the visitor's
+  browser only; it does not upload documents or sync progress to an account.
+- The visa preparation tracker stores visitor-selected stage statuses and
+  personal target dates in the browser only. These dates are not official
+  appointment availability or processing estimates.
+- The Germany arrival guide is general preparation information. Local
+  registration and residence-title steps must be confirmed with the
+  responsible city and immigration authorities.
+- The appointment-preparation guide is general information. An interview,
+  biometrics or appointment channel is not universal; follow the current
+  instructions from the responsible German mission.
+- The application follow-up guide is general information. Status channels,
+  processing times and refusal procedures vary; follow the notice and current
+  instructions from the responsible German mission.
+- Replace the demo illustration with approved brand photography or video.
+- Replace the client-story placeholders only with genuine client media or
+  feedback that the client has explicitly permitted you to publish.
+- Verify visa categories, eligibility, financial and document information
+  against current official government sources.
+- Publish a privacy notice and configure secure handling and retention for
+  personal data.
+- Configure email notifications, rate limiting, password reset, and a managed
+  production database.
+- Do not promise visa approval; decisions are made by the relevant authorities.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Validation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```powershell
+npm run lint
+npm run build
+```

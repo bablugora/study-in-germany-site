@@ -1,0 +1,10 @@
+{
+    "configurations": [
+        {
+            "type": "msedge",
+            "name": "http://gemini-vscode-dev",
+            "request": "launch",
+            "url": "http://gemini-vscode-dev"
+        }
+    ]
+}
